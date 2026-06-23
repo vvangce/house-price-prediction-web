@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>房价预测</title>
+  <script src="../static/js/jquery.min.js"></script>
+  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+  <style>
+    body {
+      font-size: 20px;
+      color: black;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-image: url('../static/assets/img/slide/slide-3.jpg');  /* 设置背景图 */
+      background-size: cover;         /* 拉伸填满 */
+      background-repeat: no-repeat;   /* 不重复 */
+      background-position: center;
+    }
+
+    form, .priceDisplay {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+
+    input[type=text], select, textarea {
+      width: 100%;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    input[type=radio], input[type=checkbox] {
+      margin-right: 5px;
+      margin-left: 10px;
+      transform: scale(1.3);
+    }
+
+    label {
+      display: inline-block;
+      margin: 5px 0;
+    }
+
+    button {
+      width: 100%;
+      background-color: #4fee52;
+      color: #090909;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    button:hover {
+      background-color: #3dd943;
+    }
+
+    h1 {
+      color: #7b68ee;
+    }
+
+    #price {
+      margin-top: 20px;
+      color: #d2691e;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <form action="/predict" method="post">
+      <div class="input-group">
+        <span class="input-group-addon" id="basic-addon1">楼盘名称</span>
+        <input type="text" class="form-control" placeholder="楼盘名" aria-describedby="basic-addon1" name="buildings_name" required >
+      </div></br>
+      <div class="input-group">
+        <span class="input-group-addon" id="basic-addon2">建筑面积</span>
+        <input type="text" class="form-control" placeholder="平方米" aria-describedby="basic-addon1" name="s" required >
+      </div></br>
+      <div class="input-group">
+        <span class="input-group-addon" id="basic-addon3">楼层层数</span>
+        <input type="text" class="form-control" placeholder="层" aria-describedby="basic-addon1" name="total_floor" >
+      </div></br>
+      <div class="input-group">
+        <span class="input-group-addon" id="basic-addon4">建成年代</span>
+        <input type="text" class="form-control" placeholder="年代" aria-describedby="basic-addon1" name="build_time" >
+      </div></br>
+      <div class="input-group">
+        <span class="input-group-addon" id="basic-addon5">房屋配置</span>
+        <input type="text" class="form-control" placeholder="3室2厅1厨1卫" aria-describedby="basic-addon1" name="house_room" >
+      </div></br>
+
+      <div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">所在楼层</span></h3>
+        </div>
+      </div></br>
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="floor" value="高楼层" checked >
+            </span>
+            <input type="text" class="form-control" value="高楼层">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-4">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="floor" value="中楼层">
+            </span>
+            <input type="text" class="form-control" value="中楼层">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-4">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="floor" value="低楼层">
+            </span>
+            <input type="text" class="form-control" value="低楼层">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+      </div><!-- /.row -->
+
+
+      </br><div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">装修情况</span></h3>
+        </div>
+      </div></br>
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="decoration" value="简装" >
+            </span>
+            <input type="text" class="form-control" value="简装">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="decoration" value="精装">
+            </span>
+            <input type="text" class="form-control" value="精装">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="decoration" value="毛坯">
+            </span>
+            <input type="text" class="form-control" value="毛坯">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="decoration" value="其他">
+            </span>
+            <input type="text" class="form-control" value="其他">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+      </div><!-- /.row -->
+
+      </br><div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">房屋朝向</span></h3>
+        </div>
+      </div></br>
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="东">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="东">
+          </div><!-- /input-group -->
+        </div>
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="西">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="西">
+          </div><!-- /input-group -->
+        </div>
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="南">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="南">
+          </div><!-- /input-group -->
+        </div>
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="北">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="北">
+          </div><!-- /input-group -->
+        </div>
+      </div>
+      </br><div class="row">
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="东南">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="东南">
+          </div><!-- /input-group -->
+        </div>
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="东北">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="东北">
+          </div><!-- /input-group -->
+        </div>
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="西南">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="西南">
+          </div><!-- /input-group -->
+        </div>
+        <div class="col-lg-3">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="checkbox" name="orientation" value="西北">
+            </span>
+            <input type="text" class="form-control" aria-label="..." value="西北">
+          </div><!-- /input-group -->
+        </div>
+      </div>
+
+      </br><div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">配备电梯</span></h3>
+        </div>
+      </div></br>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="lift" value="有" >
+            </span>
+            <input type="text" class="form-control" value="有">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="lift" value="无">
+            </span>
+            <input type="text" class="form-control" value="无">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+      </div><!-- /.row -->
+
+      </br><div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">户型结构</span></h3>
+        </div>
+      </div></br>
+      <select name="house_structure">
+        <option value="复式">复式</option>
+        <option value="平层">平层</option>
+        <option value="错层">错层</option>
+      </select><br />
+
+      <div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">建筑类型</span></h3>
+        </div>
+      </div></br>
+      <select name="build_type">
+        <option value="板塔结合">板塔结合</option>
+        <option value="板楼">板楼</option>
+        <option value="塔楼">塔楼</option>
+        <option value="平房">平房</option>
+      </select>
+
+      <div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">房屋类型</span></h3>
+        </div>
+      </div></br>
+      <select name="usage_house">
+        <option value="普通住宅">普通住宅</option>
+        <option value="商住两用">商住两用</option>
+        <option value="别墅">别墅</option>
+        <option value="商业">商业</option>
+        <option value="写字楼">写字楼</option>
+      </select><br />
+
+
+      <div class="row">
+        <div class="col-lg-3 col-lg-offset-4 text-center">
+          <h3><span class="label label-default">房权所属</span></h3>
+        </div>
+      </div></br>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="ownership_house" value="共有" >
+            </span>
+            <input type="text" class="form-control" value="共有">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+        <div class="col-lg-6">
+          <div class="input-group">
+            <span class="input-group-addon">
+              <input type="radio" name="ownership_house" value="非共有">
+            </span>
+            <input type="text" class="form-control" value="非共有">
+          </div><!-- /input-group -->
+        </div><!-- /.col-lg-6 -->
+      </div><!-- /.row -->
+    </form>
+  </div>
+
+<div style="max-width: 600px; margin: 0 auto; text-align: center;">
+  <button style="width:200px;height:50px;" id="submit">一键预测</button>
+  <h1 id="price"></h1>
+</div>
+
+
+  <script>
+    $("#submit").click(function () {
+      $.ajax({
+        url: "/predict",
+        type: "post",
+        data: $("form").serialize(),
+        success: function (p) {
+          $("#price").html("你的这套房子目前预测价值：" + p.price + " 万元");
+        },
+        error: function () {
+          alert("连接服务器失败");
+        },
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+

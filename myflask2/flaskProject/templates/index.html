@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>二手房房价分析-首页</title>
+  <link rel="stylesheet" href="../static/layui/css/layui.css">
+</head>
+<body>
+<div class="layui-layout layui-layout-admin">
+  <div class="layui-header">
+<h2 style="margin: 15px 0 0 0; font-size: 25px; font-weight: bold; color: #dcdcdc;text-indent: 1em">
+    <span style="font-family: '黑体';">基于机器学习的二手房分析</span>
+    <span style="font-family: 'Times New Roman', serif;"> Web
+    <span style="font-family: '黑体';">端应用</span>
+</h2>
+
+
+    <ul class="layui-nav layui-layout-right">
+      <li class="layui-nav-item layui-hide layui-show-md-inline-block">
+        <a href="javascript:;">
+          wangce
+        </a>
+        <dl class="layui-nav-child">
+          <dd><a href="">Your Profile</a></dd>
+          <dd><a href="">Settings</a></dd>
+          <dd><a href="">Sign out</a></dd>
+        </dl>
+      </li>
+      <li class="layui-nav-item" lay-header-event="menuRight" lay-unselect>
+        <a href="javascript:;">
+          <i class="layui-icon layui-icon-more-vertical"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="layui-side layui-bg-black">
+    <div class="layui-side-scroll">
+      <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+      <ul class="layui-nav layui-nav-tree" lay-filter="test">
+<!--        <li class="layui-nav-item layui-nav-itemed">-->
+<!--          <a class="" target="index" href="/diershitiao">第二十条短评词云图</a>-->
+<!--        </li>-->
+<!--        <li class="layui-nav-item layui-nav-itemed">-->
+<!--          <a target="index" class="" href="/relaguntang">热辣滚烫短评词云图</a>-->
+<!--        </li>-->
+        <li class="layui-nav-item layui-nav-itemed">
+          <a target="index" class="" href="/predict">房价预测</a>
+        </li>
+        <li class="layui-nav-item layui-nav-itemed">
+          <a target="index" class="" href="/aigc">投资建议</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layui-body">
+    <!-- iframe:页面嵌套标签 -->
+      <iframe width="100%" height="100%" name="index" src="\welcome" frameborder="0"></iframe>
+  </div>
+
+  <div class="layui-footer">
+    <!-- 底部固定区域 -->
+    预测二手房房价，结合AI生成综合建议
+  </div>
+</div>
+<script src="../static/layui/layui.js"></script>
+<script>
+//JS
+layui.use(['element', 'layer', 'util'], function(){
+  var element = layui.element
+  ,layer = layui.layer
+  ,util = layui.util
+  ,$ = layui.$;
+
+  //头部事件
+  util.event('lay-header-event', {
+    //左侧菜单事件
+    menuLeft: function(othis){
+      layer.msg('展开左侧菜单的操作', {icon: 0});
+    }
+    ,menuRight: function(){
+      layer.open({
+        type: 1
+        ,content: '<div style="padding: 15px;">预测二手房房价并给出综合建议</div>'
+        ,area: ['260px', '100%']
+        ,offset: 'rt' //右上角
+        ,anim: 5
+        ,shadeClose: true
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

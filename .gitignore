@@ -1,0 +1,9 @@
+/.venv/
+/.vscode/
+/debug.log
+
+__pycache__/
+*.pyc
+*.log
+
+/myflask2/Practical Training/chromedriver.exe
