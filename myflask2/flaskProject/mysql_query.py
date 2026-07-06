@@ -2,7 +2,7 @@ import pymysql
 
 def query(sql: str,*args):
     # 打开数据库连接
-    db = pymysql.connect(host='localhost',
+    db = pymysql.connect(host='mysql',
                          user='house',
                          password='wangce02',
                          database='house',

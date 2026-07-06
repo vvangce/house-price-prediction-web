@@ -1,13 +1,14 @@
 
 import joblib
 from mysql_query import query
-from zhipuai import ZhipuAI
 import re
+import os
+from openai import OpenAI
 
 
 
 def predict(x):
-    model = joblib.load("./myflask2/flaskProject/static/models/gbdt.model")
+    model = joblib.load("./static/models/gbdt.model")
     return model.predict(x)[0]
 
 
@@ -19,16 +20,23 @@ def get_location(name):
 
 
 def aigc_gen(price,buildings_name):
-    client = ZhipuAI(api_key="438a3dd629374945a6db19fd8cecca1f.RJCwMbA8D0PcHPKh")
+    client = OpenAI(
+        api_key='sk-ae45b8d8e02346149cf952f741051a61',
+        base_url="https://api.deepseek.com")
     response = client.chat.completions.create(
-        model="glm-4-plus",  # 请填写您要调用的模型名称
+        model="deepseek-v4-flash",
         messages=[
-            {"role": "user",
-             "content":f"泰安市{buildings_name}价格为{price}万元，请根据小区所在地理位置，结合泰安市自然资源和规划局颁布的2035国土空间规划，"
-                       f"给出该二手房产的未来价值和投资建议"},
-        ],
+                {"role": "user",
+                "content":f"泰安市{buildings_name}价格为{price}万元，请根据小区所在地理位置，结合泰安市自然资源和规划局颁布的2035国土空间规划，"
+                        f"给出该二手房产的未来价值和投资建议"},
+            ],
+        stream=True
     )
-    return soften_response(response.choices[0].message.content)
+    result = ""
+    for chunk in response:
+        if chunk.choices[0].delta.content:
+            result += chunk.choices[0].delta.content
+    return result
 
 
 def soften_response(text):

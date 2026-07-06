@@ -2,9 +2,10 @@ from flask import Flask, request, render_template, session, jsonify
 import pandas as pd
 import numpy as np
 from service import predict, get_location,aigc_gen
+import sys
 
 app = Flask(__name__)
-app.secret_key = 'myflask'  # 用于加密 session 数据
+app.secret_key = 'myflask'
 
 
 @app.route('/')
@@ -41,7 +42,6 @@ def get_parameter():
     x[f"房权所属_{request.values.get('ownership_house')}"] = 1.0
     session['last_price'] = predict(x)
     session["buildings_name"] = request.values.get("buildings_name")
-    # print(session['last_price'],session["buildings_name"])
     return {"price": session['last_price']}
 
 @app.route('/aigc',methods=['get'])
@@ -63,5 +63,9 @@ def pre_pg():
 def welcome():
     return render_template("welcome.html")
 
+
+
+
+print(sys.path)
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=9999, debug=True)

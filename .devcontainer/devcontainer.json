@@ -1,0 +1,16 @@
+{
+	"name": "Flask Dev",
+	"dockerComposeFile": "../myflask2/docker-compose.yml",
+	"service": "flask-app",
+	"workspaceFolder": "/app",
+	"mounts": [
+		"source=${localWorkspaceFolder}/myflask2/flaskProject,target=/app,type=bind,consistency=cached"
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python"
+			]
+		}
+	}
+}
