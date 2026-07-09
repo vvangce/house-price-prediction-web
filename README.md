@@ -2,7 +2,7 @@
 
 ## 项目简介
 
-基于 GBDT 梯度提升决策树模型的二手房价格预测系统，结合 DeepSeek AI 大模型生成投资建议。前端使用 Bootstrap 框架，后端使用 Flask，数据存储在 MySQL，项目原生部署方式为 Docker 容器部署，MySQL 和 Flask 均实现容器化并通过 Compose 编排自启，Flask 向外暴露 9999 端口供宿主访问，MySQL 使用容器网络与 Flask 通信不向外暴露 3306 端口。
+基于 GBDT 梯度提升决策树模型的二手房价格预测系统，结合 DeepSeek AI 大模型生成投资建议。前端使用 Bootstrap 框架，后端使用 Flask，数据存储在 MySQL，项目原生部署方式为 Docker 容器部署，MySQL 和 Flask 均实现容器化，Nginx 作为反向代理对外暴露 80 端口，通过 Compose 编排一键启动。Flask 与 MySQL 仅存在于容器内网，不直接暴露。
 
 ## 技术栈
 
@@ -13,7 +13,7 @@
 | 模型 | scikit-learn GBDT（GradientBoostingRegressor） |
 | AI | DeepSeek API（deepseek-v4-flash） |
 | 数据库 | MySQL 8.0 |
-| 爬虫 | Selenium + Chrome |
+| 爬虫 | Selenium + Chromedrive |
 | 数据处理 | Pandas，NumPy，Matplotlib，Seaborn |
 | 容器化 | Docker + Docker Compose |
 
