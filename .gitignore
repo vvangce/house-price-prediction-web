@@ -7,3 +7,7 @@ __pycache__/
 *.log
 
 /myflask2/Practical Training/chromedriver.exe
+
+# kv敏感，请结合本地环境自行创建.env文件
+# .env需要填写三个字段MYSQL_ROOT_PASSWORD;MYSQL_PASSWORD;DEEPSEEK_API_KEY
+.env
