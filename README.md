@@ -4,7 +4,7 @@
 
 [快速部署跳转点我](#快速部署)
 
-## 项目简介
+## 项目介绍
 
 ### 开发过程
 数据源为 Selenium 爬取的泰安二手房成交记录，经 Pandas 清洗与特征工程后，基于 scikit-learn 建立多元线性回归、随机森林、GBDT 三种模型，通过 Matplotlib / Seaborn 可视化对比各模型 R²、MAE、MSE 指标，GridSearchCV 网格搜索调优后选择 GBDT 作为最终模型，R² 达 0.829。搭建并部署 Web 服务后，用户前端提交房产属性表单，后端将表单中的楼盘名经 MySQL 映射为楼盘经纬度，结合表单原生数据，一同交由 GBDT 模型，模型根据各属性给出预测价格，预测价格再进一步结合 DeepSeek 大模型，AIGC 会考虑人口流动、政策等数据集没有涵盖的属性，最终生成房产的综合分析。
@@ -13,12 +13,12 @@
 前端使用 Bootstrap，后端 Flask，mysql 存储小区坐标与名称映射。项目原生部署方式为docker容器：Nginx 反向代理，同时对外暴露 80 端口（用于日后部署到Azure云服务器），Flask 与 MySQL 的端口仅暴露在容器内网，三者通过 Docker Compose 编排一键启动。
 
 
-| 范畴 | 技术栈 |
+| 技术范畴 | 技术栈 |
 |------|------|
 | 前端 | HTML + CSS + JS，Bootstrap 3 |
 | 后端 | Python 3.12，Flask |
 | 模型 | scikit-learn GBDT（GradientBoostingRegressor） |
-| AI | DeepSeek API（deepseek-v4-flash） |
+| AI大模型 | DeepSeek API（deepseek-v4-flash） |
 | 数据库 | MySQL 8.0 |
 | 爬虫 | Selenium + Chromedrive |
 | 数据处理 | Pandas，NumPy |
@@ -26,7 +26,7 @@
 | 反向代理 | Nginx |
 | 容器化 | Docker + Docker Compose |
 
-## 项目结构
+### 文件设计
 
 ```
 proj/
@@ -59,38 +59,64 @@ proj/
             └── welcome.html           # 欢迎页
 ```
 
-## 项目网络架构
+### 网络设计
 
 ```
 ┌─────────────────┐
 │     宿主网络     │
 │  localhost:80   │
 └────────┬────────┘
-         │访问127.0.0.1:80
-         ▼
-┌─────────────────────────────────────────────┐
-│               Docker 网络                   │
-│                                             │
+         │访问127.0.0.1:80 映射到 nginx:80
+         │
+┌────────│────────────────────────────────────┐
+│        │      Docker 网络                   │
+│        ▼                                    │
 │  ┌────────────────────────┐                 │
-│  │      Nginx :80         │ ← 反向代理服务器 │
-│  │   (端口映射暴露80)      │                 │
+│  │      Nginx :80         │ ←反向代理服务器  │
+│  │   (端口向外暴露80)      │                 │
 │  └──────────┬─────────────┘                 │
 │             │ 访问Flask:9999    /static/    │
-│             ▼                      │         │
-│  ┌───────────────────┐             │         │
-│  │   Flask :9999     │◄────────────┘         │
-│  │    (容器内网)      │                       │
-│  └──────────┬────────┘                       │
-│             │访问mysql:3306                   │
-│             ▼                                 │
-│  ┌───────────────────┐                       │
-│  │   MySQL :3306     │                       │
-│  │    (容器内网)      │                       │
-│  └───────────────────┘                       │
+│             ▼                      │        │
+│  ┌───────────────────┐             │        │
+│  │   Flask :9999     │◄────────────┘        │
+│  │    (容器内网)      │                      │
+│  └──────────┬────────┘                      │
+│             │ 访问mysql:3306                │
+│             ▼                               │
+│  ┌───────────────────┐                      │
+│  │   MySQL :3306     │                      │
+│  │    (容器内网)      │                      │
+│  └───────────────────┘                      │
 │                                             │
 └─────────────────────────────────────────────┘
+docker可以跑在WSL内核上，也可跑在任意linux服务器中，项目的Azure云部署请见另一仓库。
 ```
-## 对数据流的详细说明（对三大ipynb文件的解释）
+
+### 可视化设计
+
+<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/103d3e67-1b36-4e75-a154-20f5340968e7" />
+
+<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" />
+
+<img width="1286" height="357" alt="Image" src="https://github.com/user-attachments/assets/d6fe7dbc-e3f0-4475-b237-52d579de26e3" />
+
+<img width="423" height="353" alt="Image" src="https://github.com/user-attachments/assets/80291319-0397-4f70-9a07-bf6af8cc18af" />
+
+<img width="554" height="475" alt="Image" src="https://github.com/user-attachments/assets/ab067488-a214-436d-86bc-420aed909903" />
+
+<img width="1269" height="373" alt="Image" src="https://github.com/user-attachments/assets/36cbba34-45b8-42c7-afbd-149f354c7db5" />
+
+<img width="554" height="872" alt="Image" src="https://github.com/user-attachments/assets/08a7979e-e035-48a9-9638-f1e08829422e" />
+
+<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/2452d208-5486-4371-8d32-ca281933adc5" />
+
+<img width="1269" height="770" alt="Image" src="https://github.com/user-attachments/assets/fbf86374-020a-4a61-bad6-ac9889ce021a" />
+
+<img width="1269" height="656" alt="Image" src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" />
+
+
+
+## 数据流说明（三大ipynb文件）
 
 ### ① 数据爬取（[craw.ipynb](myflask2/Practical%20Training/craw.ipynb)）
 
@@ -187,7 +213,7 @@ proj/
 
 
 
-## 快速部署
+## 部署
 
 ### ！！！.env含敏感k-v被git隐藏，请先根据本地环境在myflask2下创建.env文件，内容包含下面三个字段，然后再选择一个方式部署！！！
 
@@ -223,29 +249,6 @@ make run
 ```
 浏览器访问 `http://localhost:9999`
 
-
-
-<img width="558" height="341" alt="Image" src="https://github.com/user-attachments/assets/xxx" />
-
-<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/103d3e67-1b36-4e75-a154-20f5340968e7" />
-
-<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" />
-
-<img width="1286" height="357" alt="Image" src="https://github.com/user-attachments/assets/d6fe7dbc-e3f0-4475-b237-52d579de26e3" />
-
-<img width="423" height="353" alt="Image" src="https://github.com/user-attachments/assets/80291319-0397-4f70-9a07-bf6af8cc18af" />
-
-<img width="554" height="475" alt="Image" src="https://github.com/user-attachments/assets/ab067488-a214-436d-86bc-420aed909903" />
-
-<img width="1269" height="373" alt="Image" src="https://github.com/user-attachments/assets/36cbba34-45b8-42c7-afbd-149f354c7db5" />
-
-<img width="554" height="872" alt="Image" src="https://github.com/user-attachments/assets/08a7979e-e035-48a9-9638-f1e08829422e" />
-
-<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/2452d208-5486-4371-8d32-ca281933adc5" />
-
-<img width="1269" height="770" alt="Image" src="https://github.com/user-attachments/assets/fbf86374-020a-4a61-bad6-ac9889ce021a" />
-
-<img width="1269" height="656" alt="Image" src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" />
 
 
 
