@@ -58,42 +58,6 @@ proj/
             ├── aigc.html              # AI 投资建议展示
             └── welcome.html           # 欢迎页
 ```
-## 快速部署
-
-### ！！！.env含敏感k-v被git隐藏，请先根据本地环境在myflask2下创建.env文件，内容包含下面三个字段，然后再选择一个方式部署！！！
-
-`MYSQL_ROOT_PASSWORD`
-`MYSQL_PASSWORD`
-`DEEPSEEK_API_KEY` 
-
-### 方式一：Docker 部署（原生部署）
-请先确保本地存在docker和make
-
-执行下面命令
-```bash
-make docker-up
-```
-浏览器访问 `http://localhost`或`http://localhost:80`
-
-### 方式二：本地部署（没有用到nginx反向代理）
-请先确保本地存在python、mysql和make
-
-**非原生部署，需修改**：更改 `mysql_query.py` 的 host 为 `127.0.0.1`，并在本地 MySQL 中创建用户：
-```sql
-CREATE DATABASE IF NOT EXISTS house;
-CREATE USER IF NOT EXISTS 'house'@'127.0.0.1' IDENTIFIED BY '你.env里填的MYSQL_PASSWORD';
-GRANT ALL ON house.* TO 'house'@'127.0.0.1';
-```
-
-然后执行下面命令：
-
-```bash
-make install
-make db-init
-make run
-```
-浏览器访问 `http://localhost:9999`
-
 
 ## 项目网络架构
 
@@ -126,8 +90,6 @@ make run
 │                                             │
 └─────────────────────────────────────────────┘
 ```
-
-
 ## 对数据流的详细说明（对三大ipynb文件的解释）
 
 ### ① 数据爬取（[craw.ipynb](myflask2/Practical%20Training/craw.ipynb)）
@@ -222,6 +184,69 @@ make run
 - 从清洗后的数据中提取 555 个唯一小区名称及其经纬度坐标
 - 通过 SQLAlchemy 写入 MySQL `name2location` 表
 - 用于 Web 应用中根据用户输入的小区名称查询经纬度
+
+
+
+## 快速部署
+
+### ！！！.env含敏感k-v被git隐藏，请先根据本地环境在myflask2下创建.env文件，内容包含下面三个字段，然后再选择一个方式部署！！！
+
+`MYSQL_ROOT_PASSWORD`
+`MYSQL_PASSWORD`
+`DEEPSEEK_API_KEY` 
+
+### 方式一：Docker 部署（原生部署）
+请先确保本地存在docker和make
+
+执行下面命令
+```bash
+make docker-up
+```
+浏览器访问 `http://localhost`或`http://localhost:80`
+
+### 方式二：本地部署（没有用到nginx反向代理）
+请先确保本地存在python、mysql和make
+
+**非原生部署，需修改**：更改 `mysql_query.py` 的 host 为 `127.0.0.1`，并在本地 MySQL 中创建用户：
+```sql
+CREATE DATABASE IF NOT EXISTS house;
+CREATE USER IF NOT EXISTS 'house'@'127.0.0.1' IDENTIFIED BY '你.env里填的MYSQL_PASSWORD';
+GRANT ALL ON house.* TO 'house'@'127.0.0.1';
+```
+
+然后执行下面命令：
+
+```bash
+make install
+make db-init
+make run
+```
+浏览器访问 `http://localhost:9999`
+
+
+
+<img width="558" height="341" alt="Image" src="https://github.com/user-attachments/assets/xxx" />
+
+<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/103d3e67-1b36-4e75-a154-20f5340968e7" />
+
+<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" />
+
+<img width="1286" height="357" alt="Image" src="https://github.com/user-attachments/assets/d6fe7dbc-e3f0-4475-b237-52d579de26e3" />
+
+<img width="423" height="353" alt="Image" src="https://github.com/user-attachments/assets/80291319-0397-4f70-9a07-bf6af8cc18af" />
+
+<img width="554" height="475" alt="Image" src="https://github.com/user-attachments/assets/ab067488-a214-436d-86bc-420aed909903" />
+
+<img width="1269" height="373" alt="Image" src="https://github.com/user-attachments/assets/36cbba34-45b8-42c7-afbd-149f354c7db5" />
+
+<img width="554" height="872" alt="Image" src="https://github.com/user-attachments/assets/08a7979e-e035-48a9-9638-f1e08829422e" />
+
+<img width="1269" height="713" alt="Image" src="https://github.com/user-attachments/assets/2452d208-5486-4371-8d32-ca281933adc5" />
+
+<img width="1269" height="770" alt="Image" src="https://github.com/user-attachments/assets/fbf86374-020a-4a61-bad6-ac9889ce021a" />
+
+<img width="1269" height="656" alt="Image" src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" />
+
 
 
 
