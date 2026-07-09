@@ -18,14 +18,28 @@ services:
     image: flask
     build:
       context: ./flaskProject
+      dockerfile: ../flask.Dockerfile
     container_name: flask
-    ports:
-      - "9999:9999"
+    expose:
+      - "9999"
     environment:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
       - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
     depends_on:
       - mysql
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx.Dockerfile
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./flaskProject/static:/app/static
+    depends_on:
+      - flask-app
     restart: unless-stopped
 
 volumes:
