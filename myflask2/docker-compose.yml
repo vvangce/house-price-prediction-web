@@ -5,8 +5,10 @@ services:
     image: mysql:8.0
     container_name: mysql
     environment:
-      MYSQL_ROOT_PASSWORD: wangce02
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: house
+      MYSQL_USER: house
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - mysql_volume:/var/lib/mysql
     restart: unless-stopped
@@ -18,6 +20,9 @@ services:
     container_name: flask
     ports:
       - "9999:9999"
+    environment:
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
     depends_on:
       - mysql
     restart: unless-stopped

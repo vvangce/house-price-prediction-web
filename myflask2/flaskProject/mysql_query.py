@@ -1,10 +1,11 @@
 import pymysql
+import os
 
 def query(sql: str,*args):
     # 打开数据库连接
     db = pymysql.connect(host='mysql',
                          user='house',
-                         password='wangce02',
+                         password=os.getenv('MYSQL_PASSWORD', ''),
                          database='house',
                          port=3306,
                          charset="utf8")

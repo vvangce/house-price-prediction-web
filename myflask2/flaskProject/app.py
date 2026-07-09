@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+# 从 flaskProject/ 往上一级找 myflask2/.env
+load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
+
 from flask import Flask, request, render_template, session, jsonify
 import pandas as pd
 import numpy as np

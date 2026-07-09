@@ -21,7 +21,7 @@ def get_location(name):
 
 def aigc_gen(price,buildings_name):
     client = OpenAI(
-        api_key='sk-ae45b8d8e02346149cf952f741051a61',
+        api_key=os.getenv('DEEPSEEK_API_KEY'),
         base_url="https://api.deepseek.com")
     response = client.chat.completions.create(
         model="deepseek-v4-flash",
