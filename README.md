@@ -63,7 +63,7 @@ proj/
 
 ```
 ┌─────────────────┐
-│     宿主网络     │（可windows，可linux）
+│     宿主网络     │（以本地测试为例：可windows，可linux，）
 │  localhost:80   │
 └────────┬────────┘
          │访问127.0.0.1:80 映射到 nginx:80
@@ -229,10 +229,12 @@ make docker-up
 ```
 浏览器访问 `http://localhost`或`http://localhost:80`
 
-### 方式二：本地部署（没有用到nginx反向代理）
+
+
+### 方式二：本地部署（无nginx反向代理）
 请先确保本地存在python、mysql和make
 
-**非原生部署，需修改**：更改 `mysql_query.py` 的 host 为 `127.0.0.1`，并在本地 MySQL 中创建用户：
+**非原生部署，需修改**：更改 `mysql_query.py` 的 host 为 `127.0.0.1`，并在本地 MySQL 中创建用户，执行下面命令
 ```sql
 CREATE DATABASE IF NOT EXISTS house;
 CREATE USER IF NOT EXISTS 'house'@'127.0.0.1' IDENTIFIED BY '你.env里填的MYSQL_PASSWORD';
@@ -247,6 +249,8 @@ make db-init
 make run
 ```
 浏览器访问 `http://localhost:9999`
+
+> **注意**：选择docker部署，MySQL 容器的 `house` 用户由镜像首次启动时自动创建（基于 compose 中的 `MYSQL_USER` 环境变量）；选择本地部署，需要手动在本地数据库创建`house`用户。
 
 
 
