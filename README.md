@@ -18,7 +18,7 @@
 | 前端 | HTML + CSS + JS，Bootstrap 3 |
 | 后端 | Python 3.12，Flask |
 | 模型 | scikit-learn GBDT（GradientBoostingRegressor） |
-| AI大模型 | DeepSeek API（deepseek-v4-flash） |
+| 大模型 | DeepSeek API（deepseek-v4-flash） |
 | 数据库 | MySQL 8.0 |
 | 爬虫 | Selenium + Chromedrive |
 | 数据处理 | Pandas，NumPy |
@@ -63,7 +63,7 @@ proj/
 
 ```
 ┌─────────────────┐
-│     宿主网络     │
+│     宿主网络     │（可windows，可linux）
 │  localhost:80   │
 └────────┬────────┘
          │访问127.0.0.1:80 映射到 nginx:80
@@ -78,10 +78,10 @@ proj/
 │             │ 访问Flask:9999    /static/    │
 │             ▼                      │        │
 │  ┌───────────────────┐             │        │
-│  │   Flask :9999     │◄────────────┘        │
+│  │   Flask :9999     │◄────────────┘        │（可WSL，可linux）
 │  │    (容器内网)      │                      │
 │  └──────────┬────────┘                      │
-│             │ 访问mysql:3306                │
+│             │ 按需访问mysql:3306             │
 │             ▼                               │
 │  ┌───────────────────┐                      │
 │  │   MySQL :3306     │                      │
@@ -89,7 +89,6 @@ proj/
 │  └───────────────────┘                      │
 │                                             │
 └─────────────────────────────────────────────┘
-docker可以跑在WSL内核上，也可跑在任意linux服务器中，项目的Azure云部署请见另一仓库。
 ```
 
 ### 可视化设计
