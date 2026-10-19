@@ -27,8 +27,9 @@ def aigc_gen(price,buildings_name):
         model="deepseek-v4-flash",
         messages=[
                 {"role": "user",
-                "content":f"泰安市{buildings_name}价格为{price}万元，请根据小区所在地理位置，结合泰安市自然资源和规划局颁布的2035国土空间规划，"
-                        f"给出该二手房产的未来价值和投资建议"},
+                "content":f"某市{buildings_name}价格为{price}万元，请根据小区所在地理位置，结合某市自然资源和规划局颁布的2035国土空间规划，"
+                        f"给出该二手房产的未来价值和投资建议。文中城市统一称为某市，数据平台统一称为某链，"
+                        f"不输出真实城市或平台名称。"},
             ],
         stream=True
     )

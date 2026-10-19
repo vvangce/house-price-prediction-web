@@ -69,8 +69,6 @@ def welcome():
     return render_template("welcome.html")
 
 
-
-
 print(sys.path)
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=9999, debug=True)
