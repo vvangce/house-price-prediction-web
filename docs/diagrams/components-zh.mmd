@@ -1,0 +1,37 @@
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "curve": "linear", "nodeSpacing": 48, "rankSpacing": 52, "subGraphTitleMargin": {"top": 8, "bottom": 16}}}}%%
+flowchart TB
+    Browser["浏览器"]
+
+    subgraph Docker["Docker Compose"]
+        Nginx["Nginx :80"]
+
+        subgraph Flask["Flask :9999（Web 应用）"]
+            Core["项目核心"]
+            MySQLAccess["MySQL 接入模块"]
+            GBDT["GBDT 模型"]
+            DeepSeekAccess["DeepSeek 接入模块"]
+        end
+
+        MySQL["MySQL :3306"]
+    end
+
+    DeepSeek["DeepSeek API"]
+
+    Browser -->|"HTTP 请求"| Nginx
+    Nginx -->|"HTTP 请求<br/>（反向代理）"| Core
+    Core -->|"楼盘名称"| MySQLAccess
+    Core -->|"特征向量<br/>（包含转换的经纬度）"| GBDT
+    Core -->|"楼盘名称与<br/>预测价格"| DeepSeekAccess
+    MySQLAccess -->|"楼盘名称"| MySQL
+    DeepSeekAccess -->|"楼盘名称与<br/>预测价格"| DeepSeek
+
+    Nginx -->|"HTTP 响应"| Browser
+    Core -->|"HTTP 响应"| Nginx
+    MySQLAccess -->|"楼盘经纬度"| Core
+    GBDT -->|"预测价格<br/>（万元）"| Core
+    DeepSeekAccess -->|"综合分析"| Core
+    MySQL -->|"楼盘经纬度"| MySQLAccess
+    DeepSeek -->|"综合分析"| DeepSeekAccess
+
+    style Flask fill:none,stroke:#57606a,stroke-width:2px
+    linkStyle default stroke:#57606a
