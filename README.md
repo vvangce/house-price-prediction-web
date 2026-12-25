@@ -268,58 +268,59 @@ cd myflask2/flaskProject
 
 ## 项目预览
 
+### 异常值检测
 
 <p align="center">
   <img src="docs/images/legacy-02.png" alt="项目界面与可视化截图 02" width="100%" />
 </p>
 
+### 模型评估指标对比
+
 <p align="center">
   <img src="docs/images/legacy-03.png" alt="项目界面与可视化截图 03" width="100%" />
 </p>
+
+### 网格搜索评分热力图
 
 <p align="center">
   <img src="docs/images/legacy-04.png" alt="项目界面与可视化截图 04" width="423" />
 </p>
 
+### GBDT 网格搜索结果
+
 <p align="center">
   <img src="docs/images/legacy-05.png" alt="项目界面与可视化截图 05" width="554" />
 </p>
+
+### 模型调优前后对比
 
 <p align="center">
   <img src="docs/images/legacy-06.png" alt="项目界面与可视化截图 06" width="100%" />
 </p>
 
+### 预测价格与真实价格对比
+
 <p align="center">
   <img src="docs/images/legacy-07.png" alt="项目界面与可视化截图 07" width="554" />
 </p>
+
+### 系统分层架构
 
 <p align="center">
   <img src="docs/images/legacy-08.png" alt="项目界面与可视化截图 08" width="100%" />
 </p>
 
+### 房价预测流程
+
 <p align="center">
   <img src="docs/images/legacy-09.png" alt="项目界面与可视化截图 09" width="100%" />
 </p>
 
+### AI 综合分析流程
+
 <p align="center">
   <img src="docs/images/legacy-10.png" alt="项目界面与可视化截图 10" width="100%" />
 </p>
-
-
-
-<a id="copyright-and-license"></a>
-
-## 著作权、许可与责任说明
-
-本项目已取得计算机软件著作权登记，著作权人：**王策**。原创源码与自编文档采用 [MIT 许可证](LICENSE)，允许使用、修改和商用，分发时须保留版权与许可声明。开源授权不转让著作权。
-
-使用者独立实施的违法行为及相关违法所得，由其依法承担相应责任；本项目的开源发布不代表作者参与相关行为或分享其收益。具体责任以适用法律和事实为准，详见[使用与责任说明](DISCLAIMER.md#zh-cn)。
-
-房产数据、模型权重、截图及链接论文不纳入上述 MIT 授权范围；第三方代码和依赖按各自许可使用。
-
-<a id="application-screenshots"></a>
-
-## 应用界面
 
 ### 项目首页
 
@@ -350,5 +351,15 @@ cd myflask2/flaskProject
 <p align="center">
   <img src="docs/images/ai-analysis-result.png" alt="AI 综合分析结果" width="100%" />
 </p>
+
+<a id="copyright-and-license"></a>
+
+## 著作权、许可与责任说明
+
+本项目已取得计算机软件著作权登记，著作权人：**王策**。原创源码与自编文档采用 [MIT 许可证](LICENSE)，允许使用、修改和商用，分发时须保留版权与许可声明。开源授权不转让著作权。
+
+使用者独立实施的违法行为及相关违法所得，由其依法承担相应责任；本项目的开源发布不代表作者参与相关行为或分享其收益。具体责任以适用法律和事实为准，详见[使用与责任说明](DISCLAIMER.md#zh-cn)。
+
+房产数据、模型权重、截图及链接论文不纳入上述 MIT 授权范围；第三方代码和依赖按各自许可使用。
 
 <p align="right"><a href="#readme-top">返回顶部 ↑</a></p>

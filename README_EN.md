@@ -265,59 +265,59 @@ Open **[http://localhost:9999](http://localhost:9999)**. Start the app from `myf
 
 ## 项目预览 (Project Preview)
 
-
+### 异常值检测 (Outlier Detection)
 
 <p align="center">
   <img src="docs/images/legacy-02.png" alt="Interface screenshot or visualization 02" width="100%" />
 </p>
 
+### 模型评估指标对比 (Model Evaluation Metrics)
+
 <p align="center">
   <img src="docs/images/legacy-03.png" alt="Interface screenshot or visualization 03" width="100%" />
 </p>
+
+### 网格搜索评分热力图 (Grid Search Score Heatmap)
 
 <p align="center">
   <img src="docs/images/legacy-04.png" alt="Interface screenshot or visualization 04" width="423" />
 </p>
 
+### GBDT 网格搜索结果 (GBDT Grid Search Results)
+
 <p align="center">
   <img src="docs/images/legacy-05.png" alt="Interface screenshot or visualization 05" width="554" />
 </p>
+
+### 模型调优前后对比 (Model Performance Before and After Tuning)
 
 <p align="center">
   <img src="docs/images/legacy-06.png" alt="Interface screenshot or visualization 06" width="100%" />
 </p>
 
+### 预测价格与真实价格对比 (Predicted vs. Actual Prices)
+
 <p align="center">
   <img src="docs/images/legacy-07.png" alt="Interface screenshot or visualization 07" width="554" />
 </p>
+
+### 系统分层架构 (Layered System Architecture)
 
 <p align="center">
   <img src="docs/images/legacy-08.png" alt="Interface screenshot or visualization 08" width="100%" />
 </p>
 
+### 房价预测流程 (Price Prediction Workflow)
+
 <p align="center">
   <img src="docs/images/legacy-09.png" alt="Interface screenshot or visualization 09" width="100%" />
 </p>
 
+### AI 综合分析流程 (AI Analysis Workflow)
+
 <p align="center">
   <img src="docs/images/legacy-10.png" alt="Interface screenshot or visualization 10" width="100%" />
 </p>
-
-
-
-<a id="copyright-and-license"></a>
-
-## 著作权、许可与责任说明 (Copyright, License, and Disclaimer)
-
-This project has obtained software copyright registration. The copyright holder is **王策 (Wang Ce)**. Original source code and documentation are released under the [MIT License](LICENSE), permitting use, modification, and commercial use while requiring retention of the copyright and permission notices when distributing the Software. The license does not transfer copyright ownership.
-
-Users are responsible under applicable law for their independently undertaken unlawful conduct and any associated unlawful proceeds. Publishing this project as open source does not imply the author's participation in such conduct or any sharing of its proceeds. Liability depends on applicable law and the facts; see the [Usage and Liability Notice](DISCLAIMER.md#en).
-
-Property datasets, model weights, screenshots, and linked papers are outside the scope of this MIT grant. Third-party code and dependencies remain subject to their respective licenses.
-
-<a id="application-screenshots"></a>
-
-## 应用界面 (Application Screenshots)
 
 ### 项目首页 (Project Home)
 
@@ -348,5 +348,15 @@ Property datasets, model weights, screenshots, and linked papers are outside the
 <p align="center">
   <img src="docs/images/ai-analysis-result.png" alt="AI Analysis Result" width="100%" />
 </p>
+
+<a id="copyright-and-license"></a>
+
+## 著作权、许可与责任说明 (Copyright, License, and Disclaimer)
+
+This project has obtained software copyright registration. The copyright holder is **王策 (Wang Ce)**. Original source code and documentation are released under the [MIT License](LICENSE), permitting use, modification, and commercial use while requiring retention of the copyright and permission notices when distributing the Software. The license does not transfer copyright ownership.
+
+Users are responsible under applicable law for their independently undertaken unlawful conduct and any associated unlawful proceeds. Publishing this project as open source does not imply the author's participation in such conduct or any sharing of its proceeds. Liability depends on applicable law and the facts; see the [Usage and Liability Notice](DISCLAIMER.md#en).
+
+Property datasets, model weights, screenshots, and linked papers are outside the scope of this MIT grant. Third-party code and dependencies remain subject to their respective licenses.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
