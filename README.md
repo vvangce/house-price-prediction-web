@@ -65,8 +65,8 @@
 │                                                                 │
 └────────────────────┬────────────────────────────────────────────┘
                      │
-                     │ 若Windows + WSL，windows IP:80 → WSL IP:80
-                     │ 若Linux， Linux IP:80
+                     │ 若 WSL，windows IP:80 → WSL IP:80
+                     │ 若 Linux， Linux IP:80
                      │       （依赖 Docker Desktop 或 Docker 端口发布）
                      │
 ┌────────────────────│─────────────────────────────────────────┐
@@ -233,7 +233,7 @@ docker compose --env-file myflask2/.env -f myflask2/docker-compose.yml up -d --b
 
 </details>
 
-<details>
+<details open>
 <summary><strong>本地运行（Python + MySQL）</strong></summary>
 
 先配置上述 `.env`。将 [mysql_query.py](myflask2/flaskProject/mysql_query.py) 中的 `host='mysql'` 改为 `host='127.0.0.1'`，并在 MySQL 中执行，用户密码与 `MYSQL_PASSWORD` 保持一致：
@@ -262,12 +262,6 @@ cd myflask2/flaskProject
 
 ## 项目预览
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/103d3e67-1b36-4e75-a154-20f5340968e7" alt="二手房分析项目预览" width="100%" />
-</p>
-
-<details>
-<summary><strong>更多界面与可视化</strong></summary>
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" alt="项目界面与可视化截图 02" width="100%" />
@@ -305,7 +299,7 @@ cd myflask2/flaskProject
   <img src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" alt="项目界面与可视化截图 10" width="100%" />
 </p>
 
-</details>
+
 
 <a id="copyright-and-license"></a>
 

@@ -226,7 +226,7 @@ Open **[http://localhost](http://localhost)**. MySQL creates the database and us
 
 With Make installed, use `make docker-up`, `make docker-logs`, and `make docker-down` to manage the services.
 
-</details>
+</details open>
 
 <details>
 <summary><strong>本地运行 (Local Setup: Python + MySQL)</strong></summary>
@@ -257,12 +257,7 @@ Open **[http://localhost:9999](http://localhost:9999)**. Start the app from `myf
 
 ## 项目预览 (Project Preview)
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/103d3e67-1b36-4e75-a154-20f5340968e7" alt="Resale housing analysis project preview" width="100%" />
-</p>
 
-<details>
-<summary><strong>更多界面与可视化 (More Screenshots and Visualizations)</strong></summary>
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" alt="Interface screenshot or visualization 02" width="100%" />
@@ -300,7 +295,7 @@ Open **[http://localhost:9999](http://localhost:9999)**. Start the app from `myf
   <img src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" alt="Interface screenshot or visualization 10" width="100%" />
 </p>
 
-</details>
+
 
 <a id="copyright-and-license"></a>
 
