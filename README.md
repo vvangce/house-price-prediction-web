@@ -1,9 +1,5 @@
 <a id="readme-top"></a>
 
-<p align="center">
-  <img src="docs/images/correlation-heatmap.png" alt="原始房屋属性相关性热力图" width="100%" />
-</p>
-
 <div align="center">
 
 <h1>基于机器学习的二手房分析 Web 应用</h1>
@@ -267,6 +263,12 @@ cd myflask2/flaskProject
 <a id="project-preview"></a>
 
 ## 项目预览
+
+### 原始房屋属性相关性热力图
+
+<p align="center">
+  <img src="docs/images/correlation-heatmap.png" alt="原始房屋属性相关性热力图" width="100%" />
+</p>
 
 ### 异常值检测
 

@@ -1,9 +1,5 @@
 <a id="readme-top"></a>
 
-<p align="center">
-  <img src="docs/images/correlation-heatmap.png" alt="Correlation heatmap of raw housing attributes" width="100%" />
-</p>
-
 <div align="center">
 
 <h1>Resale Housing Analysis with Machine Learning</h1>
@@ -264,6 +260,12 @@ Open **[http://localhost:9999](http://localhost:9999)**. Start the app from `myf
 <a id="project-preview"></a>
 
 ## 项目预览 (Project Preview)
+
+### 原始房屋属性相关性热力图 (Correlation Heatmap of Raw Housing Attributes)
+
+<p align="center">
+  <img src="docs/images/correlation-heatmap.png" alt="Correlation heatmap of raw housing attributes" width="100%" />
+</p>
 
 ### 异常值检测 (Outlier Detection)
 
