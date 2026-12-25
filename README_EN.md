@@ -1,25 +1,29 @@
 <a id="readme-top"></a>
 
+<p align="center">
+  <img src="docs/images/correlation-heatmap.png" alt="Correlation heatmap of raw housing attributes" width="100%" />
+</p>
+
 <div align="center">
 
 <h1>Resale Housing Analysis with Machine Learning</h1>
 
 <p>
-  <a href="README.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-555555?style=for-the-badge" alt="简体中文" /></a>
-  <a href="README_EN.md"><img src="https://img.shields.io/badge/English-0078D4?style=for-the-badge" alt="English" /></a>
+  <a href="README.md"><img src="docs/badges/language-zh-inactive.svg" alt="简体中文" /></a>
+  <a href="README_EN.md"><img src="docs/badges/language-en-active.svg" alt="English" /></a>
 </p>
 
 <p>A web app combining price prediction and AI analysis for an anonymized city's resale housing market.</p>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12" />
-  <img src="https://img.shields.io/badge/Jupyter-.ipynb-F37626?logo=jupyter&amp;logoColor=white" alt="Jupyter Notebook (.ipynb)" />
-  <img src="https://img.shields.io/badge/Flask-3.1-000000?logo=flask&amp;logoColor=white" alt="Flask 3.1" />
-  <img src="https://img.shields.io/badge/scikit--learn-GBDT-F7931E?logo=scikitlearn&amp;logoColor=white" alt="scikit-learn GBDT" />
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&amp;logoColor=white" alt="Docker Compose" />
-  <img src="https://img.shields.io/badge/Azure-Planned%20Deployment-0078D4" alt="Azure (planned deployment)" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" /></a>
-  <a href="#copyright-and-license"><img src="https://img.shields.io/badge/Software_Copyright-Registered-0078D4" alt="Software copyright registered" /></a>
+  <img src="docs/badges/python.svg" alt="Python 3.12" />
+  <img src="docs/badges/jupyter.svg" alt="Jupyter Notebook (.ipynb)" />
+  <img src="docs/badges/flask.svg" alt="Flask 3.1" />
+  <img src="docs/badges/scikit-learn.svg" alt="scikit-learn GBDT" />
+  <img src="docs/badges/docker-compose.svg" alt="Docker Compose" />
+  <img src="docs/badges/azure-en.svg" alt="Azure (planned deployment)" />
+  <a href="LICENSE"><img src="docs/badges/license-mit.svg" alt="MIT License" /></a>
+  <a href="#copyright-and-license"><img src="docs/badges/copyright-en.svg" alt="Software copyright registered" /></a>
 </p>
 
 <p>
@@ -113,6 +117,8 @@ Nginx publishes host port 80 and serves static assets. Flask and MySQL communica
 ├── <a href="DISCLAIMER.md">DISCLAIMER.md</a>                         # 使用与责任说明 (Usage and liability notice)
 ├── <a href="Makefile">Makefile</a>                               # 部署与开发命令 (Deployment and development commands)
 ├── <a href="docs/diagrams/">docs/diagrams/</a>                         # 架构图与图源 (Diagrams and sources)
+├── <a href="docs/images/">docs/images/</a>                           # 截图与热力图 (Screenshots and heatmap)
+├── <a href="docs/badges/">docs/badges/</a>                           # 本地标签图片 (Local badge images)
 └── <a href="myflask2/">myflask2/</a>
     ├── <a href="myflask2/docker-compose.yml">docker-compose.yml</a>                 # 容器编排 (Container orchestration)
     ├── <a href="myflask2/.env.example">.env.example</a>                       # 环境变量模板 (Environment template)
@@ -226,6 +232,8 @@ Open **[http://localhost](http://localhost)**. MySQL creates the database and us
 
 With Make installed, use `make docker-up`, `make docker-logs`, and `make docker-down` to manage the services.
 
+</details>
+
 </details open>
 
 <details>
@@ -260,39 +268,39 @@ Open **[http://localhost:9999](http://localhost:9999)**. Start the app from `myf
 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" alt="Interface screenshot or visualization 02" width="100%" />
+  <img src="docs/images/legacy-02.png" alt="Interface screenshot or visualization 02" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d6fe7dbc-e3f0-4475-b237-52d579de26e3" alt="Interface screenshot or visualization 03" width="100%" />
+  <img src="docs/images/legacy-03.png" alt="Interface screenshot or visualization 03" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/80291319-0397-4f70-9a07-bf6af8cc18af" alt="Interface screenshot or visualization 04" width="423" />
+  <img src="docs/images/legacy-04.png" alt="Interface screenshot or visualization 04" width="423" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ab067488-a214-436d-86bc-420aed909903" alt="Interface screenshot or visualization 05" width="554" />
+  <img src="docs/images/legacy-05.png" alt="Interface screenshot or visualization 05" width="554" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/36cbba34-45b8-42c7-afbd-149f354c7db5" alt="Interface screenshot or visualization 06" width="100%" />
+  <img src="docs/images/legacy-06.png" alt="Interface screenshot or visualization 06" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/08a7979e-e035-48a9-9638-f1e08829422e" alt="Interface screenshot or visualization 07" width="554" />
+  <img src="docs/images/legacy-07.png" alt="Interface screenshot or visualization 07" width="554" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2452d208-5486-4371-8d32-ca281933adc5" alt="Interface screenshot or visualization 08" width="100%" />
+  <img src="docs/images/legacy-08.png" alt="Interface screenshot or visualization 08" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/fbf86374-020a-4a61-bad6-ac9889ce021a" alt="Interface screenshot or visualization 09" width="100%" />
+  <img src="docs/images/legacy-09.png" alt="Interface screenshot or visualization 09" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" alt="Interface screenshot or visualization 10" width="100%" />
+  <img src="docs/images/legacy-10.png" alt="Interface screenshot or visualization 10" width="100%" />
 </p>
 
 
@@ -306,5 +314,39 @@ This project has obtained software copyright registration. The copyright holder 
 Users are responsible under applicable law for their independently undertaken unlawful conduct and any associated unlawful proceeds. Publishing this project as open source does not imply the author's participation in such conduct or any sharing of its proceeds. Liability depends on applicable law and the facts; see the [Usage and Liability Notice](DISCLAIMER.md#en).
 
 Property datasets, model weights, screenshots, and linked papers are outside the scope of this MIT grant. Third-party code and dependencies remain subject to their respective licenses.
+
+<a id="application-screenshots"></a>
+
+## 应用界面 (Application Screenshots)
+
+### 项目首页 (Project Home)
+
+<p align="center">
+  <img src="docs/images/home-overview.png" alt="Project Home" width="100%" />
+</p>
+
+### 模型调优介绍 (Model Tuning Overview)
+
+<p align="center">
+  <img src="docs/images/home-model-tuning.png" alt="Model Tuning Overview" width="100%" />
+</p>
+
+### AI 分析介绍 (AI Analysis Overview)
+
+<p align="center">
+  <img src="docs/images/home-ai-analysis.png" alt="AI Analysis Overview" width="100%" />
+</p>
+
+### 房价预测表单与结果 (Price Prediction Form and Result)
+
+<p align="center">
+  <img src="docs/images/price-prediction.png" alt="Price Prediction Form and Result" width="100%" />
+</p>
+
+### AI 综合分析结果 (AI Analysis Result)
+
+<p align="center">
+  <img src="docs/images/ai-analysis-result.png" alt="AI Analysis Result" width="100%" />
+</p>
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>

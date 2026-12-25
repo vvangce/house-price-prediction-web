@@ -1,25 +1,29 @@
 <a id="readme-top"></a>
 
+<p align="center">
+  <img src="docs/images/correlation-heatmap.png" alt="原始房屋属性相关性热力图" width="100%" />
+</p>
+
 <div align="center">
 
 <h1>基于机器学习的二手房分析 Web 应用</h1>
 
 <p>
-  <a href="README.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0078D4?style=for-the-badge" alt="简体中文" /></a>
-  <a href="README_EN.md"><img src="https://img.shields.io/badge/English-555555?style=for-the-badge" alt="English" /></a>
+  <a href="README.md"><img src="docs/badges/language-zh-active.svg" alt="简体中文" /></a>
+  <a href="README_EN.md"><img src="docs/badges/language-en-inactive.svg" alt="English" /></a>
 </p>
 
 <p>面向某市二手房市场，连接机器学习预测与 AI 综合分析。</p>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12" />
-  <img src="https://img.shields.io/badge/Jupyter-.ipynb-F37626?logo=jupyter&amp;logoColor=white" alt="Jupyter Notebook (.ipynb)" />
-  <img src="https://img.shields.io/badge/Flask-3.1-000000?logo=flask&amp;logoColor=white" alt="Flask 3.1" />
-  <img src="https://img.shields.io/badge/scikit--learn-GBDT-F7931E?logo=scikitlearn&amp;logoColor=white" alt="scikit-learn GBDT" />
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&amp;logoColor=white" alt="Docker Compose" />
-  <img src="https://img.shields.io/badge/Azure-%E8%AE%A1%E5%88%92%E9%83%A8%E7%BD%B2-0078D4" alt="Azure（计划部署）" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" /></a>
-  <a href="#copyright-and-license"><img src="https://img.shields.io/badge/%E8%BD%AF%E4%BB%B6%E8%91%97%E4%BD%9C%E6%9D%83-%E5%B7%B2%E7%99%BB%E8%AE%B0-0078D4" alt="软件著作权已登记" /></a>
+  <img src="docs/badges/python.svg" alt="Python 3.12" />
+  <img src="docs/badges/jupyter.svg" alt="Jupyter Notebook (.ipynb)" />
+  <img src="docs/badges/flask.svg" alt="Flask 3.1" />
+  <img src="docs/badges/scikit-learn.svg" alt="scikit-learn GBDT" />
+  <img src="docs/badges/docker-compose.svg" alt="Docker Compose" />
+  <img src="docs/badges/azure-zh.svg" alt="Azure（计划部署）" />
+  <a href="LICENSE"><img src="docs/badges/license-mit.svg" alt="MIT License" /></a>
+  <a href="#copyright-and-license"><img src="docs/badges/copyright-zh.svg" alt="软件著作权已登记" /></a>
 </p>
 
 <p>
@@ -118,6 +122,8 @@ Nginx 发布宿主机的 80 端口并提供静态资源；Flask 与 MySQL 通过
 ├── <a href="DISCLAIMER.md">DISCLAIMER.md</a>                         # 使用与责任说明
 ├── <a href="Makefile">Makefile</a>                               # 部署与开发命令
 ├── <a href="docs/diagrams/">docs/diagrams/</a>                         # 架构图与图源
+├── <a href="docs/images/">docs/images/</a>                           # 截图与热力图
+├── <a href="docs/badges/">docs/badges/</a>                           # 本地标签图片
 └── <a href="myflask2/">myflask2/</a>
     ├── <a href="myflask2/docker-compose.yml">docker-compose.yml</a>                 # 容器编排
     ├── <a href="myflask2/.env.example">.env.example</a>                       # 环境变量模板
@@ -264,39 +270,39 @@ cd myflask2/flaskProject
 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ecf9ad7a-cfbb-4e75-98dc-ad4ed918752e" alt="项目界面与可视化截图 02" width="100%" />
+  <img src="docs/images/legacy-02.png" alt="项目界面与可视化截图 02" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d6fe7dbc-e3f0-4475-b237-52d579de26e3" alt="项目界面与可视化截图 03" width="100%" />
+  <img src="docs/images/legacy-03.png" alt="项目界面与可视化截图 03" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/80291319-0397-4f70-9a07-bf6af8cc18af" alt="项目界面与可视化截图 04" width="423" />
+  <img src="docs/images/legacy-04.png" alt="项目界面与可视化截图 04" width="423" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ab067488-a214-436d-86bc-420aed909903" alt="项目界面与可视化截图 05" width="554" />
+  <img src="docs/images/legacy-05.png" alt="项目界面与可视化截图 05" width="554" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/36cbba34-45b8-42c7-afbd-149f354c7db5" alt="项目界面与可视化截图 06" width="100%" />
+  <img src="docs/images/legacy-06.png" alt="项目界面与可视化截图 06" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/08a7979e-e035-48a9-9638-f1e08829422e" alt="项目界面与可视化截图 07" width="554" />
+  <img src="docs/images/legacy-07.png" alt="项目界面与可视化截图 07" width="554" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2452d208-5486-4371-8d32-ca281933adc5" alt="项目界面与可视化截图 08" width="100%" />
+  <img src="docs/images/legacy-08.png" alt="项目界面与可视化截图 08" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/fbf86374-020a-4a61-bad6-ac9889ce021a" alt="项目界面与可视化截图 09" width="100%" />
+  <img src="docs/images/legacy-09.png" alt="项目界面与可视化截图 09" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f700b9fa-9654-4270-aa94-2c588b894a1e" alt="项目界面与可视化截图 10" width="100%" />
+  <img src="docs/images/legacy-10.png" alt="项目界面与可视化截图 10" width="100%" />
 </p>
 
 
@@ -310,5 +316,39 @@ cd myflask2/flaskProject
 使用者独立实施的违法行为及相关违法所得，由其依法承担相应责任；本项目的开源发布不代表作者参与相关行为或分享其收益。具体责任以适用法律和事实为准，详见[使用与责任说明](DISCLAIMER.md#zh-cn)。
 
 房产数据、模型权重、截图及链接论文不纳入上述 MIT 授权范围；第三方代码和依赖按各自许可使用。
+
+<a id="application-screenshots"></a>
+
+## 应用界面
+
+### 项目首页
+
+<p align="center">
+  <img src="docs/images/home-overview.png" alt="项目首页" width="100%" />
+</p>
+
+### 模型调优介绍
+
+<p align="center">
+  <img src="docs/images/home-model-tuning.png" alt="模型调优介绍" width="100%" />
+</p>
+
+### AI 分析介绍
+
+<p align="center">
+  <img src="docs/images/home-ai-analysis.png" alt="AI 分析介绍" width="100%" />
+</p>
+
+### 房价预测表单与结果
+
+<p align="center">
+  <img src="docs/images/price-prediction.png" alt="房价预测表单与结果" width="100%" />
+</p>
+
+### AI 综合分析结果
+
+<p align="center">
+  <img src="docs/images/ai-analysis-result.png" alt="AI 综合分析结果" width="100%" />
+</p>
 
 <p align="right"><a href="#readme-top">返回顶部 ↑</a></p>
