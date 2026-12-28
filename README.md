@@ -40,7 +40,7 @@
   <a href="#quick-deployment">快速部署</a> ·
   <a href="#project-preview">项目预览</a> ·
   <a href="#copyright-and-license">著作权与许可</a> ·
-  <a href="https://github.com/vvangce/step-by-step/blob/main/cs%28%E5%90%AB%E6%AF%95%E8%AE%BE%29/cs-%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.pdf">项目论文（PDF）</a>
+  <a href="https://github.com/vvangce/step-by-step/blob/main/cs/cs-%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1.pdf">项目论文（PDF）</a>
 </p>
 
 </div>
