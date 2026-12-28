@@ -12,12 +12,23 @@
 <p>A web app combining price prediction and AI analysis for an anonymized city's resale housing market.</p>
 
 <p>
-  <img src="docs/badges/python.svg" alt="Python 3.12" />
   <img src="docs/badges/jupyter.svg" alt="Jupyter Notebook (.ipynb)" />
-  <img src="docs/badges/flask.svg" alt="Flask 3.1" />
+  <img src="docs/badges/selenium.svg" alt="Selenium Web Scraping" />
+  <img src="docs/badges/pandas.svg" alt="pandas Data Processing" />
   <img src="docs/badges/scikit-learn.svg" alt="scikit-learn GBDT" />
+  <img src="docs/badges/matplotlib.svg" alt="Matplotlib Visualization" />
+</p>
+
+<p>
+  <img src="docs/badges/flask.svg" alt="Flask 3.1" />
+  <img src="docs/badges/mysql.svg" alt="MySQL Database" />
+  <img src="docs/badges/deepseek.svg" alt="DeepSeek API" />
   <img src="docs/badges/docker-compose.svg" alt="Docker Compose" />
-  <img src="docs/badges/azure-en.svg" alt="Azure (planned deployment)" />
+  <img src="docs/badges/nginx.svg" alt="Nginx Reverse Proxy" />
+  <img src="docs/badges/makefile.svg" alt="Makefile Automation" />
+</p>
+
+<p>
   <a href="LICENSE"><img src="docs/badges/license-mit.svg" alt="MIT License" /></a>
   <a href="#copyright-and-license"><img src="docs/badges/copyright-en.svg" alt="Software copyright registered" /></a>
 </p>
